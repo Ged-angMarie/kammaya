@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kammaya - Farmer Dashboard</title>
+    <link rel="stylesheet" href="../../styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo-small">
+                    <img src="../../res/kammayaLogo.png" alt="Kammaya" class="logo-image">
+                </div>
+                <h1 class="app-title">Kammaya</h1>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" id="languageToggle">
+                    <span class="language-text">EN</span>
+                </button>
+                <button class="icon-btn" id="notificationsBtn">
+                    <span class="notification-badge">3</span>
+                    🔔
+                </button>
+            </div>
+        </header>
+
+        <!-- Notifications Panel -->
+        <div class="notifications-panel" id="notificationsPanel">
+            <div class="notifications-header">
+                <h3>Alerts</h3>
+                <button class="close-btn" id="closeNotifications">×</button>
+            </div>
+            <div class="notifications-list">
+                <div class="notification-item alert-high">
+                    <div class="notification-icon">📈</div>
+                    <div class="notification-content">
+                        <h4>High Demand Alert</h4>
+                        <p>Tomatoes are in high demand this week. Supply can't meet retailer needs.</p>
+                        <span class="notification-time">2 hours ago</span>
+                    </div>
+                </div>
+                <div class="notification-item alert-medium">
+                    <div class="notification-icon">📊</div>
+                    <div class="notification-content">
+                        <h4>Price Stability</h4>
+                        <p>Eggplant prices remain stable. Good time to plan next harvest.</p>
+                        <span class="notification-time">5 hours ago</span>
+                    </div>
+                </div>
+                <div class="notification-item alert-low">
+                    <div class="notification-icon">📉</div>
+                    <div class="notification-content">
+                        <h4>Oversupply Warning</h4>
+                        <p>Cabbage supply exceeds demand by 35%. Consider diversifying crops.</p>
+                        <span class="notification-time">1 day ago</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Market Overview -->
+            <section class="market-overview">
+                <h2 class="section-title">Market Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🌱</div>
+                        <div class="stat-info">
+                            <h3>Active Crops</h3>
+                            <p class="stat-value">12</p>
+                            <p class="stat-change positive">+2 this month</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📦</div>
+                        <div class="stat-info">
+                            <h3>Inventory</h3>
+                            <p class="stat-value">85%</p>
+                            <p class="stat-change negative">-5% from last week</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <h3>Demand Index</h3>
+                            <p class="stat-value">78</p>
+                            <p class="stat-change positive">+12 points</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Supply-Demand Trends -->
+            <section class="trends-section">
+                <div class="section-header">
+                    <h2 class="section-title">Supply-Demand Trends</h2>
+                    <select class="time-filter">
+                        <option>This Week</option>
+                        <option>This Month</option>
+                        <option>This Quarter</option>
+                    </select>
+                </div>
+                
+                <div class="trends-container">
+                    <!-- Top Demanded Crops -->
+                    <div class="trend-card">
+                        <h3>Top Demanded Crops</h3>
+                        <div class="crop-list">
+                            <div class="crop-item">
+                                <span class="crop-name">Tomatoes</span>
+                                <div class="demand-bar">
+                                    <div class="demand-fill high" style="width: 95%"></div>
+                                </div>
+                                <span class="demand-value">95%</span>
+                            </div>
+                            <div class="crop-item">
+                                <span class="crop-name">Bell Peppers</span>
+                                <div class="demand-bar">
+                                    <div class="demand-fill medium" style="width: 78%"></div>
+                                </div>
+                                <span class="demand-value">78%</span>
+                            </div>
+                            <div class="crop-item">
+                                <span class="crop-name">Eggplant</span>
+                                <div class="demand-bar">
+                                    <div class="demand-fill medium" style="width: 65%"></div>
+                                </div>
+                                <span class="demand-value">65%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Supply Alerts -->
+                    <div class="trend-card">
+                        <h3>Supply Alerts</h3>
+                        <div class="alert-list">
+                            <div class="alert-item critical">
+                                <span class="alert-icon">⚠️</span>
+                                <div class="alert-content">
+                                    <strong>Tomatoes</strong>
+                                    <span>Demand exceeds supply by 45%</span>
+                                </div>
+                            </div>
+                            <div class="alert-item warning">
+                                <span class="alert-icon">📊</span>
+                                <div class="alert-content">
+                                    <strong>Cabbage</strong>
+                                    <span>Oversupply of 35% detected</span>
+                                </div>
+                            </div>
+                            <div class="alert-item info">
+                                <span class="alert-icon">💡</span>
+                                <div class="alert-content">
+                                    <strong>Bell Peppers</strong>
+                                    <span>Stable supply-demand balance</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="quick-actions">
+                <h2 class="section-title">Quick Actions</h2>
+                <div class="action-grid">
+                    <button class="action-btn" onclick="navigateTo('inventory.html')">
+                        <span class="action-icon">📦</span>
+                        <span>Update Inventory</span>
+                    </button>
+                    <button class="action-btn" onclick="navigateTo('messages.html')">
+                        <span class="action-icon">💬</span>
+                        <span>Messages</span>
+                    </button>
+                    <button class="action-btn">
+                        <span class="action-icon">📊</span>
+                        <span>Market Report</span>
+                    </button>
+                    <button class="action-btn">
+                        <span class="action-icon">🌾</span>
+                        <span>Crop Planning</span>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="dashboard.html" class="nav-item active">
+                <span class="nav-icon">📈</span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+            <a href="/html/farmer/farmerInventory.html" class="nav-item">
+                <span class="nav-icon">📦</span>
+                <span class="nav-text">Inventory</span>
+            </a>
+            <a href="messages.html" class="nav-item">
+                <span class="nav-icon">💬</span>
+                <span class="nav-text">Messages</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="../../javascript/navigation.js"></script>
+</body>
+</html>

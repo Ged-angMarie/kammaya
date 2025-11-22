@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kammaya - Sign Up</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <!-- Logo Section -->
+            <div class="logo-section">
+                <div class="logo-container">
+                    <img src="../res/kammayaLogo.png" alt="Kammaya Logo" class="logo-image">
+                </div>
+                <h1>Join Kammaya</h1>
+                <p>Create your account to get started</p>
+            </div>
+
+            <!-- User Type Selection -->
+            <div class="user-type-section">
+                <label class="user-type-label">I am a:</label>
+                <div class="user-type-buttons">
+                    <button type="button" class="user-type-btn" data-type="farmer">
+                        <span class="user-type-icon">🌱</span>
+                        <span class="user-type-text">Farmer</span>
+                    </button>
+                    <button type="button" class="user-type-btn" data-type="retailer">
+                        <span class="user-type-icon">🏪</span>
+                        <span class="user-type-text">Retailer</span>
+                    </button>
+                </div>
+                <input type="hidden" id="userType" name="userType" value="farmer">
+            </div>
+
+            <!-- Registration Form -->
+            <form class="login-form" id="registerForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input 
+                        type="text" 
+                        id="fullName" 
+                        name="fullName" 
+                        placeholder="Enter your full name" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="Enter your email" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        placeholder="Create a password" 
+                        required
+                    >
+                    <div class="password-requirements">
+                        <p>Password must be at least 8 characters</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input 
+                        type="password" 
+                        id="confirmPassword" 
+                        name="confirmPassword" 
+                        placeholder="Confirm your password" 
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="login-btn login-button">Create Account</button>
+            </form>
+
+            <!-- Login Link -->
+            <div class="signup-section">
+                <p>Already have an account? <a href="index.html" class="signup-link" id="loginLink">Sign in</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../javascript/navigation.js"></script>
+</body>
+</html>

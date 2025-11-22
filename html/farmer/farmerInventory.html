@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kammaya - Inventory</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo-small">
+                    <img src="../res/kammayaLogo.png" alt="Kammaya" class="logo-image">
+                </div>
+                <h1 class="app-title">Inventory</h1>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" id="languageToggle">
+                    <span class="language-text">EN</span>
+                </button>
+                <button class="icon-btn" id="addCropBtn">
+                    <span class="add-icon">+</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Add Crop Modal -->
+        <div class="modal-overlay" id="addCropModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add New Crop</h3>
+                    <button class="close-btn" id="closeModal">×</button>
+                </div>
+                <form class="crop-form" id="addCropForm">
+                    <div class="form-group">
+                        <label for="cropType">Crop Type</label>
+                        <select id="cropType" name="cropType" required>
+                            <option value="">Select crop type</option>
+                            <option value="tomato">Tomato</option>
+                            <option value="bellpepper">Bell Pepper</option>
+                            <option value="eggplant">Eggplant</option>
+                            <option value="cabbage">Cabbage</option>
+                            <option value="carrot">Carrot</option>
+                            <option value="onion">Onion</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cropVariety">Variety (Optional)</label>
+                        <input type="text" id="cropVariety" name="cropVariety" placeholder="e.g., Cherry Tomato">
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity">Current Quantity (kg)</label>
+                        <input type="number" id="quantity" name="quantity" placeholder="Enter quantity" required min="0" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="expectedHarvest">Expected Harvest Date</label>
+                        <input type="date" id="expectedHarvest" name="expectedHarvest" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="status">Crop Status</label>
+                        <select id="status" name="status" required>
+                            <option value="planted">Planted</option>
+                            <option value="growing">Growing</option>
+                            <option value="ready">Ready for Harvest</option>
+                            <option value="harvested">Harvested</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelAdd">Cancel</button>
+                        <button type="submit" class="btn-primary">Add Crop</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Inventory Summary -->
+            <section class="inventory-summary">
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <div class="summary-icon">📦</div>
+                        <div class="summary-info">
+                            <h3>Total Crops</h3>
+                            <p class="summary-value">8</p>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon">🌱</div>
+                        <div class="summary-info">
+                            <h3>Ready for Harvest</h3>
+                            <p class="summary-value">3</p>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon">📊</div>
+                        <div class="summary-info">
+                            <h3>Total Quantity</h3>
+                            <p class="summary-value">245 kg</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Crop List -->
+            <section class="crop-list-section">
+                <div class="section-header">
+                    <h2 class="section-title">Your Crops</h2>
+                    <div class="filter-options">
+                        <select class="status-filter">
+                            <option value="all">All Status</option>
+                            <option value="planted">Planted</option>
+                            <option value="growing">Growing</option>
+                            <option value="ready">Ready</option>
+                            <option value="harvested">Harvested</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="crop-list">
+                    <!-- Crop Item 1 -->
+                    <div class="crop-item" data-status="ready">
+                        <div class="crop-icon">🍅</div>
+                        <div class="crop-details">
+                            <div class="crop-header">
+                                <h3 class="crop-name">Tomato</h3>
+                                <span class="crop-status ready">Ready</span>
+                            </div>
+                            <div class="crop-info">
+                                <div class="crop-meta">
+                                    <span class="crop-quantity">85 kg available</span>
+                                    <span class="crop-date">Harvest: Today</span>
+                                </div>
+                                <div class="demand-indicator">
+                                    <span class="demand-label">Demand:</span>
+                                    <span class="demand-level high">Very High</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="crop-action-btn" onclick="updateCrop(1)">Update</button>
+                    </div>
+
+                    <!-- Crop Item 2 -->
+                    <div class="crop-item" data-status="growing">
+                        <div class="crop-icon">🫑</div>
+                        <div class="crop-details">
+                            <div class="crop-header">
+                                <h3 class="crop-name">Bell Pepper</h3>
+                                <span class="crop-status growing">Growing</span>
+                            </div>
+                            <div class="crop-info">
+                                <div class="crop-meta">
+                                    <span class="crop-quantity">45 kg expected</span>
+                                    <span class="crop-date">Harvest: Dec 15</span>
+                                </div>
+                                <div class="demand-indicator">
+                                    <span class="demand-label">Demand:</span>
+                                    <span class="demand-level medium">High</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="crop-action-btn" onclick="updateCrop(2)">Update</button>
+                    </div>
+
+                    <!-- Crop Item 3 -->
+                    <div class="crop-item" data-status="harvested">
+                        <div class="crop-icon">🍆</div>
+                        <div class="crop-details">
+                            <div class="crop-header">
+                                <h3 class="crop-name">Eggplant</h3>
+                                <span class="crop-status harvested">Harvested</span>
+                            </div>
+                            <div class="crop-info">
+                                <div class="crop-meta">
+                                    <span class="crop-quantity">0 kg remaining</span>
+                                    <span class="crop-date">Harvested: Nov 28</span>
+                                </div>
+                                <div class="demand-indicator">
+                                    <span class="demand-label">Demand:</span>
+                                    <span class="demand-level medium">Medium</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="crop-action-btn" onclick="updateCrop(3)">Update</button>
+                    </div>
+
+                    <!-- Crop Item 4 -->
+                    <div class="crop-item" data-status="planted">
+                        <div class="crop-icon">🥬</div>
+                        <div class="crop-details">
+                            <div class="crop-header">
+                                <h3 class="crop-name">Cabbage</h3>
+                                <span class="crop-status planted">Planted</span>
+                            </div>
+                            <div class="crop-info">
+                                <div class="crop-meta">
+                                    <span class="crop-quantity">115 kg expected</span>
+                                    <span class="crop-date">Harvest: Jan 10</span>
+                                </div>
+                                <div class="demand-indicator">
+                                    <span class="demand-label">Demand:</span>
+                                    <span class="demand-level low">Low</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="crop-action-btn" onclick="updateCrop(4)">Update</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Stats -->
+            <section class="inventory-stats">
+                <h2 class="section-title">Inventory Health</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-chart">
+                            <div class="chart-fill" style="height: 85%"></div>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Inventory Utilization</h3>
+                            <p class="stat-value">85%</p>
+                            <p class="stat-desc">of capacity used</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-chart">
+                            <div class="chart-fill" style="height: 60%"></div>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Demand Match</h3>
+                            <p class="stat-value">60%</p>
+                            <p class="stat-desc">aligned with market</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="farmerDashboard.html" class="nav-item">
+                <span class="nav-icon">📈</span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+            <a href="farmerInventory.html" class="nav-item active">
+                <span class="nav-icon">📦</span>
+                <span class="nav-text">Inventory</span>
+            </a>
+            <a href="farmerMessages.html" class="nav-item">
+                <span class="nav-icon">💬</span>
+                <span class="nav-text">Messages</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="../javascript/navigation.js"></script>
+    <script>
+        // Inventory-specific JavaScript
+        function initInventory() {
+            const addCropBtn = document.getElementById('addCropBtn');
+            const addCropModal = document.getElementById('addCropModal');
+            const closeModal = document.getElementById('closeModal');
+            const cancelAdd = document.getElementById('cancelAdd');
+            const addCropForm = document.getElementById('addCropForm');
+            const statusFilter = document.querySelector('.status-filter');
+
+            // Open modal
+            if (addCropBtn) {
+                addCropBtn.addEventListener('click', () => {
+                    addCropModal.style.display = 'flex';
+                });
+            }
+
+            // Close modal
+            function closeModalFunc() {
+                addCropModal.style.display = 'none';
+            }
+
+            if (closeModal) closeModal.addEventListener('click', closeModalFunc);
+            if (cancelAdd) cancelAdd.addEventListener('click', closeModalFunc);
+
+            // Form submission
+            if (addCropForm) {
+                addCropForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    // Add crop logic here
+                    alert('Crop added successfully!');
+                    closeModalFunc();
+                    this.reset();
+                });
+            }
+
+            // Filter crops by status
+            if (statusFilter) {
+                statusFilter.addEventListener('change', function() {
+                    const selectedStatus = this.value;
+                    const cropItems = document.querySelectorAll('.crop-item');
+                    
+                    cropItems.forEach(item => {
+                        if (selectedStatus === 'all' || item.getAttribute('data-status') === selectedStatus) {
+                            item.style.display = 'flex';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            }
+
+            // Close modal when clicking outside
+            if (addCropModal) {
+                addCropModal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        closeModalFunc();
+                    }
+                });
+            }
+        }
+
+        function updateCrop(cropId) {
+            alert(`Update crop #${cropId} - This would open an edit form in a real app`);
+            // In a real app, this would open an edit modal or navigate to edit page
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initInventory();
+        });
+    </script>
+</body>
+</html>
